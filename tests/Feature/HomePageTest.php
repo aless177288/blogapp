@@ -23,6 +23,12 @@ class HomePageTest extends TestCase
         $response->assertStatus(200);
     }
 
+    public function test_blog_index_page_returns_successful_response()
+    {
+        $response = $this->get('/blog');
+        $response->assertStatus(200);
+    }
+
     public function test_published_posts_are_visible_on_home_page()
     {
         $category = Category::create(['name' => 'Backend']);

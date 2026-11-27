@@ -1,679 +1,398 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+@extends('layout')
 
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link rel="stylesheet" href="/css/newtailwind.css">
-    <title>Esteban V</title>
-</head>
-<body class=" bg-scroll
-max-w-full
+@section('meta-title', $profile['name'] . ' — ' . $profile['role'])
+@section('meta-description', $profile['summary'])
 
-">    
-<header id="header" class="
-h-20
-bg-black
-text-white
-bebas
-xs:h-36
+@section('content')
+    {{-- 1. HERO EJECUTIVO: Escaneable en 5 segundos por un reclutador --}}
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-grid">
+                <div>
+                    <div class="availability-pill">
+                        <span class="availability-dot" aria-hidden="true"></span>
+                        <span>{{ $profile['availability'] }}</span>
+                    </div>
 
-">
-        <div class="
-        container
-        w-11/12 
-        p-0
-        m-0
-        mx-auto
-        flex 
-        md:flex-row
-        xs:flex-col
+                    <p class="hero-role">{{ $profile['role'] }}</p>
+                    <h1 class="hero-title">{{ $profile['headline'] }}</h1>
+                    <p class="hero-summary">{{ $profile['summary'] }}</p>
 
+                    <div class="hero-actions">
+                        <a href="#proyectos" class="btn btn-primary">
+                            <i class="fa-solid fa-briefcase"></i>
+                            Ver proyectos
+                        </a>
+                        <a href="{{ $profile['links']['cv_url'] }}" class="btn btn-secondary">
+                            <i class="fa-regular fa-file-lines"></i>
+                            {{ $profile['links']['cv_label'] }}
+                        </a>
+                        <a href="{{ route('blog.index') }}" class="btn btn-ghost">
+                            <i class="fa-regular fa-newspaper"></i>
+                            Blog técnico
+                        </a>
+                    </div>
 
-        ">
-    <div id="logo" class="
-    flex-1
-  xs:mx-auto
-    ">
-   <div class="
-   group
-   w-64
-   pt-0.5
-   pb-0.5
-   mt-4
-   ml-6
-   text-center
-   tracking-wider
-   cursor-pointer
-   overflow-hidden
-   transition
-   duration-300
-   rounded-sm
-   bg-azulClaro
-   hover:text-black
-   hover:bg-gray-200
+                    <div class="hero-quick-links">
+                        <a href="{{ $profile['links']['github'] }}" target="_blank" rel="noopener" class="quick-link">
+                            <i class="fa-brands fa-github"></i>
+                            GitHub
+                        </a>
+                        <a href="{{ $profile['links']['linkedin'] }}" target="_blank" rel="noopener" class="quick-link">
+                            <i class="fa-brands fa-linkedin"></i>
+                            LinkedIn
+                        </a>
+                        <button type="button" class="quick-link" data-copy="{{ $profile['links']['email'] }}">
+                            <i class="fa-regular fa-copy"></i>
+                            <span data-copy-label>{{ $profile['links']['email'] }}</span>
+                        </button>
+                    </div>
+                </div>
 
-   ">
-    <span class="symbol
-    block
-    float-left
-    text-3xl
-    mt-1
-    ml-11
-    animate-spin-low
-    group-hover:animate-from-Bellow
-    ">
-            S
-    </span>
-
-        <h3 class="
-        block 
-        float-right
-        text-4xl
-        mt-1.5
-        mr-16
-        transition
-        duration-100
-    group-hover:animate-from-right
-        ">Contacto</h3></div>
-    </div>
-    <nav class="
-    flex-1">
-        <ul class="
-        flex
-        flex-row
-        h-20
-        mr-6
-        items-center
-        text-center
-        text-2xl
-        xs:mr-0
-        xs:text-center
-        md:justify-end
-        ">
-           
-            <li class="
-            menu-item
-            ">
-                <a href="#" class="
-                menu-item-a
-                ">Blog</a>
-            </li>
-            <li class="
-            menu-item
-            ">
-                <a href="#" class="
-                menu-item-a
-                ">formacion</a>
-            </li>
-           
-            <li class="
-            menu-item
-            ">
-                <a href="#" class="
-                menu-item-a
-                ">PORTAFOLIO</a>
-            </li>
-        </ul>
-    </nav>
-</div>
-
-</header>
-
-{{--  inicio banner  --}}
-
-  
-<section class="container w-11/12 mx-auto">
-    <div id="banner" class="
-    w-full
-    h-28
-    mx-auto
-    border-8
-    border-white
-    overflow-hidden
-    shadow
-    m-5
-    bg-banner
-    bg-banner-position
-    animate-bg-banner
-">
-    <h1 class="
-        text-banner
-        block
-        text-white
-        text-4xl
-        font-normal
-        tracking-wider
-        m-7
-        mx-auto
-        text-center
-        animate-text-banner
-        xs:text-2xl
-        xs:mt-8
-    ">Desarrollador De Software</h1>
-</div>
-
-<div class="flex flex-row justify-betweeen h-60 mb-40  ">
-        
-    <div class="w-2/12 xs:w-full  xs:flex-shrink-0 ">
-
-        <div id="avatar" class="
-  
-          shadow
-          h-full
-          mr-2
-          pt-0.5
-          bg-card2
-          bg-backperfil
-          ml-6
-          flex
-            
-    "><img src="/img/vallespng.png" alt="" class=" xs:flex-shrink-0 w-4/5 h-4/5 mt-[45px]">
-    </div>
-        <div id="avatar" class="
-   
-    h-full
-    mr-2
-    pt-0.5
-    pb-0.5
-    mt-4
-    ml-6
-    "> <div id="logo" class="
-    flex-1
-  xs:mx-auto
-    ">
-   <div class="
-   w-full
-   text-left
-   tracking-wider
-   cursor-pointer
-   overflow-hidden
-   transition
-   duration-300
-   rounded-sm
- 
-   ">
-
-   <h3 class="aside-header text-2xl  ">
-      Esteban Valles
-  </h3>
-
-</div>
-    </div>
-    </div>
-    </div>
-    <div class="w-full xs:flex-shrink-0 xs:hidden ">
-                       
-        <div class=" 
-        h-full 
-        ">
-        <div class=" py-8 " >
-            <div class="container mx-auto px-4 ">
-              <h2 class="text-2xl trebuchet mb-4">Desarrollador de aplicaciones web y móviles </h2>
-              <p class="text-lg text-gray-800 mb-4">Soy un desarrollador de aplicaciones web y móviles apasionado por crear soluciones digitales eficientes y efectivas para resolver problemas empresariales y personales. Con más de 5 años de experiencia, he tenido la oportunidad de trabajar en diferentes proyectos de desarrollo, lo que me ha permitido adquirir habilidades en diferentes lenguajes de programación y tecnologías, incluyendo HTML, CSS, JavaScript, Node.js, PHP, Visual Basic entre otros.</p>
-              <p class="text-lg text-gray-800 mb-4" id="more">Mi principal objetivo es proporcionar un servicio de calidad a mis clientes y asegurar que sus ideas se conviertan en aplicaciones atractivas, fáciles de usar y con alto rendimiento. Para lograrlo, siempre me mantengo actualizado en las últimas tendencias y herramientas tecnológicas, lo que me permite ofrecer soluciones innovadoras y personalizadas.</p><button onclick="myFunction()" id="myBtn">Leer más</button>
-              <p class="text-lg text-gray-800 mb-4" >Si estás buscando un desarrollador de aplicaciones web y móviles confiable y comprometido con su trabajo, ¡no dudes en contactarme! Me encantaría ayudarte a llevar tu proyecto al siguiente nivel.</p>
+                <aside class="hero-card" aria-label="Resumen de perfil">
+                    <div class="hero-avatar-wrap">
+                        <img src="{{ $profile['avatar'] }}" alt="Retrato de {{ $profile['name'] }}" class="hero-avatar">
+                    </div>
+                    <h2 class="hero-card-name">{{ $profile['name'] }}</h2>
+                    <p class="hero-card-location">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>{{ $profile['location'] }}</span>
+                    </p>
+                    <div class="pill-list">
+                        <span class="tech-pill tech-pill--accent">Laravel</span>
+                        <span class="tech-pill tech-pill--accent">PHP 8</span>
+                        <span class="tech-pill">React</span>
+                        <span class="tech-pill">Docker</span>
+                        <span class="tech-pill">Linux</span>
+                        <span class="tech-pill">ESP32 / IoT</span>
+                    </div>
+                </aside>
             </div>
-          </div>
-          
-    </div>
-    </div>
-</div>
-<div class="w-full md:hidden xs:-mt-32 "style="margin-top: -7rem; margin-left:1rem;">
-                       
-    <div class=" 
-    h-full 
-    ">
-    <div class=" py-4 xs:hidden">
-        <div class="container mx-auto px-4">
-          <h2 class="text-2xl trebuchet mb-4">Desarrollador de aplicaciones web y móviles </h2>
-        
-          <p class="text-lg text-gray-800 mb-4">Soy un desarrollador de aplicaciones web y móviles apasionado por crear soluciones digitales eficientes y efectivas para resolver problemas empresariales y personales. Con más de 5 años de experiencia, he tenido la oportunidad de trabajar en diferentes proyectos de desarrollo, lo que me ha permitido adquirir habilidades en diferentes lenguajes de programación y tecnologías, incluyendo HTML, CSS, JavaScript, Node.js, PHP, Visual Basic entre otros.</p>
-          <p class="text-lg text-gray-800 mb-4" id="more">Mi principal objetivo es proporcionar un servicio de calidad a mis clientes y asegurar que sus ideas se conviertan en aplicaciones atractivas, fáciles de usar y con alto rendimiento. Para lograrlo, siempre me mantengo actualizado en las últimas tendencias y herramientas tecnológicas, lo que me permite ofrecer soluciones innovadoras y personalizadas.</p><button onclick="myFunction()" id="myBtn">Leer más</button>
-          <p class="text-lg text-gray-800 mb-4" >Si estás buscando un desarrollador de aplicaciones web y móviles confiable y comprometido con su trabajo, ¡no dudes en contactarme! Me encantaría ayudarte a llevar tu proyecto al siguiente nivel.</p>
+
+            <div class="hero-kpis">
+                @foreach($profile['highlights'] as $kpi)
+                    <div class="kpi-box">
+                        <span class="kpi-value">{{ $kpi['value'] }}</span>
+                        <span class="kpi-label">{{ $kpi['label'] }}</span>
+                    </div>
+                @endforeach
+            </div>
         </div>
-      </div>
-    <div class=" py-4 md:hidden">
-        <div class="container mx-auto px-4">
-          <h2 class="text-2xl trebuchet mb-4">Desarrollador de aplicaciones web y móviles </h2>
-        
-          <p class="text-lg text-gray-800 mb-4">Soy un desarrollador de aplicaciones web y móviles apasionado por crear soluciones digitales eficientes y efectivas para resolver problemas empresariales y personales. 
+    </section>
+
+    {{-- 2. STACK TÉCNICO POR CAPAS --}}
+    <section class="section" id="stack">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">01 / Stack Técnico</span>
+                    <h2 class="section-title">Tecnologías y áreas de dominio</h2>
+                    <p class="section-desc">Organizado por capas para validar rápidamente compatibilidad con perfiles Backend, Full-Stack, DevOps o IoT.</p>
+                </div>
+            </div>
+
+            <div class="skills-grid">
+                @foreach($profile['skills'] as $group)
+                    <div class="skill-card">
+                        <div class="skill-card-head">
+                            <span class="skill-icon" aria-hidden="true">
+                                <i class="{{ $group['icon'] }}"></i>
+                            </span>
+                            <h3>{{ $group['category'] }}</h3>
+                        </div>
+                        <p>{{ $group['description'] }}</p>
+                        <div class="pill-list">
+                            @foreach($group['items'] as $item)
+                                <span class="tech-pill">{{ $item }}</span>
+                            @endforeach
+                        </div>
+                    </div>
+                @endforeach
+            </div>
         </div>
-      </div>
-      
-</div>
-</div>
+    </section>
 
-    {{--  fin Banner  --}}
-
-    
-    {{--  inicio tarjetas  --}}
-    <div  id="cards  "class="flex flex-nowrap justify-between" style="background-image: url('/img/pattern.png')">
-    <div class="
-    card
-    group
-    bg-card1
-    bg-doscards
-    ">
-    <span class="card-icon 
-    transform
-    group-hover:scale-150
-
-    group-hover:text-azulClaro
-    group-hover:animate-show-card-icon
-    ">H</span>
-    <h2 class="
-    card-category
-    group-hover:text-white
-    group-hover:animate-show-category
-    ">Desarrollo Web</h2>
-    <span class="card-description
-    group-hover:text-white
-    group-hover:animate-show-card-description
-    ">
-        Aplicaciones Web y Moviles
-    </span>
-</div>
-<div class="card
-group
-bg-card2
-bg-doscards
-xs:bg-red-500
-">
-    <span class="card-icon
-    transform 
-    group-hover:scale-150
-    group-hover:pt-5
-
-    group-hover:text-azulClaro
-    group-hover:animate-show-card-icon
-    ">_</span>
-    <h2 class="card-category
-    group-hover:text-white
-    group-hover:animate-show-category">
-        Sistemas Operativos
-    </h2>
-    <span class="card-description
-    group-hover:text-white
-    group-hover:animate-show-card-description
-    ">
-        Administracion de Sistemas Operativos
-    </span>
-</div>
-<div class="card
-group
-bg-card1
-bg-doscards
-">
-    <span class="card-icon
-    transform 
-    group-hover:scale-150
-    group-hover:pt-5
-    group-hover:text-azulClaro
-    group-hover:animate-show-card-icon
-    ">
-        S
-    </span>
-    <h2 class="card-category
-    group-hover:text-white
-    group-hover:animate-show-category">
-        Hardware
-    </h2>
-    <span class="card-description
-    group-hover:text-white
-    group-hover:animate-show-card-description
-    ">
-       todo acerca del hardware
-    </span>
-</div>
-<div class="card
-group
-bg-doscards
-bg-card4
-">
-    <span class="card-icon
-    transform 
-    group-hover:scale-150
-    group-hover:pt-5
-
-    group-hover:text-azulClaro
-    group-hover:animate-show-card-icon
-    ">
-        u
-    </span>
-    <h2 class="card-category
-    group-hover:text-white
-    group-hover:animate-show-category">
-        Redes e Internet
-    </h2>
-    <span class="card-description
-    group-hover:text-white
-    group-hover:animate-show-card-description
-    ">
-        Configuracion de Redes 
-    </span>
-</div>
-<div class="card
-group
-bg-doscards
-bg-card5
-">
-    <span class="card-icon
-    transform 
-    group-hover:scale-150
-    group-hover:pt-5
-
-    group-hover:text-azulClaro
-    group-hover:animate-show-card-icon
-    ">
-        a
-    </span>
-    <h2 class="card-category
-    group-hover:text-white
-    group-hover:animate-show-category
-    ">
-        Bases de Datos
-    </h2>
-    <span class="card-description
-    group-hover:text-white
-    group-hover:animate-show-card-description
-    ">
-    crea bases de datos
-    </span>
-</div>
-
-</div>
-
-{{--  fin tarjetas  --}}
-
-</section>
-{{--  fin de seccion de informacion  --}}
-
-{{--  inicio del contenido principal  --}}
-                <main class="container w-11/12 mt-4 mx-auto flex flex-row xs:flex-col md:flex-row">
-                            <aside id="lateral" class="
-                             flex-none
-                             order-2
-                             w-72
-                             min-h-full
-                             xs:w-full
-                             xs:m-0
-                             ">
-                            {{--  <h3 class="aside-header
-                            ">BUSCAR</h3>
-                                <div id="search"class="
-                                w-11/12
-                                h-7
-                                m-2.5
-                                mx-auto
-                                bg-white
-                                border-gray-200
-                                rounded
-                                shadow-inner
-                                " >
-                                    <form action="">
-                                        <input type="text" name="" id="" class="
-                                        w-10/12
-                                        h-6
-                                        border-none
-                                        pl-1.5
-                                        rounded-md
-                                        bg-transparent
-                                        text-gray-500
-                                        transition
-                                        duration-300
-                                        outline-none
-                                        focus:outline-none
-                                        ">
-                                        <input type="button" name="" id="" value="L"class="
-                                        symbol
-                                        h-6
-                                        cursor-pointer
-                                        text-base
-                                        bg-transparent
-                                        border-none
-                                        text-gray-500
-                                        pl-2
-
-                                        "/>
-                                    </form>
-                                </div>  --}}
-                                <h3 class="aside-header xs:mt-8 ">
-                                    login
-                                </h3>
-                                <div  id="login"
-                                class="
-                                aside-box xs:mt-8 sm:z-10    
-                                ">
-                              
-                                  <form action="
-                                    ">
-                                    <label for="" 
-                                    class="login-icon symbol xs:ml-10">U</label>
-                                    <input type="email" name="email" id="email"class="
-                                    login-input">
-                                    <label for="" class="login-icon symbol xs:ml-10 text-xl ml-7 mt-6">w</label>
-                                    <input type="password" name="email" id="email"class="
-                                    login-input">
-                                   
-                                    <input type="submit" value="Entrar"
-                                    class="
-                                    w-24
-                                    h-8
-                                    mt-5
-                                    ml-5
-                                    mb-5
-                                    text-center
-                                    text-white
-                                    text-base
-                                    font-light
-                                    border
-                                    border-azulObscuro
-                                    rounded-none
-                                    cursor-pointer
-                                        bg-gradient-to-b from-azulClaro to-azulObscuro
-                                        transition
-                                        duration-300
-                                        hover-shadow-md
-                                    ">
-                                    <input type="reset" value="Limpiar" class="login-button ml-1">
-
-                                    <a href="#" class="
-                                   login-link
-
-                                    ">Registrate Aqui</a>
-                                    <a href="#" class="login-link">Haz olvidado tu Contraseña</a>
-                                </form>
-                                </div>
-                                <h3 class="aside-header ">REDES SOCIALES</h3>
-                                <div class="aside-box h-48" id="social-media" >
-                                    
-                                   
-                
-                                    <div class="group twiter">
-                                        <a href="https://twitter.com/aless177288" class="social-icon symbol">t</a>
-                                        <p class="
-                                            social-overlay             
-                                            group-hover:opacity-100
-                                            group-hover:transform
-                                            group-hover:translate-x-1
-                                        ">twitter</p>
-                                    </div>
-                                    
-                                    <div class="group facebook">
-                                        <a href="https://www.facebook.com/profile.php?id=100093800427651" class="social-icon symbol">f</a>
-                                        <p class="
-                                            social-overlay             
-                                            group-hover:opacity-100
-                                            group-hover:transform
-                                            group-hover:translate-x-1
-                                        ">Facebook</p>
-                                    </div>
-                
-                                    {{--  <div class="group Telegram">
-                                        <a href="#" class="social-icon symbol">y</a>
-                                        <p class="
-                                            social-overlay             
-                                            group-hover:opacity-100
-                                            group-hover:transform
-                                            group-hover:translate-x-1
-                                        ">Telegram</p>
-                                    </div>  --}}
-
-                                </div>
-                                {{--  <h3 class="aside-header">Patrocinadores</h3>  --}}
-                                {{--  <div class="aside-box" id="sponsors"></div>  --}}
-                            </aside>
-                                {{--  iniciio articulos  --}}
-                                <section class="
-                                order-1 
-                                flex-grow
-                                mr-10
-                                xs:w-full
-                                xs:mr-0
-                                xs:-mb-10
-                                bg-cover
-                                bg-center
-                                bg-no-repeat
-                                h-full
-                                cursor-pointer
-                               
-                                ;
-                                
-                                " style="background-image: url('/img/valles.png')">
-                                    <h2 class="
-                                    articles-header xs:text-4xl
-                                    ">ultimos articulos</h2>
-                                    <article class="articles-container">
-                               @foreach ($posts as $post)
-                                           <div
-                                           class="articles-items mb-8 {{ $loop->last ? '  xs:bg-red-100 md:bg-red-500 ' : '' }}   ">
-                                           <div class="
-                                           article-data
-                                        ">
-                                        <span >Fecha: {{$post->published_at}}</span>
-                                            <span >Categoria: {{ optional($post->category)->name }}</span>
-                                        </div>
-                                        <h4 
-                                        class="
-                                       article-head
-                                        "style="margin-top:2rem;"><a href="{{ route('posts.show', $post) }}" >{{$post->title}}</a></h4>
-                                        <p class="
-                                        article-description
-                                        ">
-                                        {{$post->excerpt}}
-                                    </p>
-                                    <div class="read-more">
-                                        <a href="{{ route('posts.show', $post) }}" class="text-uppercase c-green cursor-pointer">LEER MAS</a>
-                                    </div>
-                                </div>
-                            
-                                @endforeach                            
-                            </article>   
-                                                         
-                                </section>
-
-                                {{--  fin articulos  --}}
-                  
-
-                </main>
-
-{{--  fin del contenido principal  --}}
-<!--INICIO PIE DE PAGINA-->
-<footer id="footer" class="
-    w-full
-    h-auto
-    bg-black
-    text-white
-    overflow-hidden
-    mt-10
-    z-10
-">
-    <div class="
-        container 
-        w-11/12
-        mx-auto
-        flex
-        flex-row
-
-        xs:flex-col
-        md:flex-col
-        lg:flex-row
-    ">
-
-        <div id="menu-footer" class="footer-box mt-10">
-            <h5 class="footer-header">MENÚ</h5>
-            <ul class="footer-menu">
-                <li><a href="#">INICIO</a></li>
-                <li><a href="{{ route('home') }}">BLOG</a></li>
-                <li><a href="#">FORMACIÓN</a></li>
-                <li><a href="#">CONTACTO</a></li>
-            </ul>
-        </div>
-
-        <div id="location" class="footer-box">
-            <h5 class="footer-header">¿DONDE ESTAMOS?</h5>
-          
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d226577.63766109844!2d-99.7794447469298!3d27.460678413839023!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8661187f41c4c78f%3A0x735d444f3ed3e91c!2sNuevo%20Laredo%2C%20Tamps.!5e0!3m2!1ses-419!2smx!4v1682383047622!5m2!1ses-419!2smx" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            class="
-            w-full
-            h-80
-            mt-3
-            border-4
-            border-gray-400
-            rounded-md
-            shadow-md
-            ">
-</iframe>
-        </div>
-
-        <div id="info" class="footer-box">
-            <h5 class="footer-header">Desarrollado con</h5>
-            <p class="mb-6">
-                <img class="block mx-auto" src="/img/html5-badge-h-css3-graphics-multimedia-performance-semantics.png" />
-            </p>
-
-            <h5 class="footer-header">Optimizado para</h5>
-            <div class="browsers flex flex-row space-x-5 mb-6">
-                <a href="#">
-                    <img src="/img/firefox-icon.png" />
-                </a>
-                <a href="#">
-                    <img src="/img/chrome.png" />
-                </a>
-                <a href="#">
-                    <img src="/img/Opera_256x256.png" />
-                </a>
-                <a href="#">
-                    <img src="/img/safari.png" />
-                </a>
-                <a href="#">
-                    <img src="/img/android.png" />
-                </a>
-                <a href="#">
-                    <img src="/img/ios.png" />
+    {{-- 3. PROYECTOS DESTACADOS (CASE STUDIES) --}}
+    <section class="section section--alt" id="proyectos">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">02 / Proyectos Destacados</span>
+                    <h2 class="section-title">Soluciones construidas y resultados</h2>
+                    <p class="section-desc">Cada proyecto resume el reto técnico, la arquitectura aplicada y el impacto concreto.</p>
+                </div>
+                <a href="{{ $profile['links']['github'] }}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
+                    <i class="fa-brands fa-github"></i>
+                    Más repositorios en GitHub
                 </a>
             </div>
 
-            <h5 class="footer-header">AUTOR</h5>
-            <p>&copy; Esteban Valles WEB - estebanvalles.info</p>
+            <div class="projects-grid">
+                @foreach($profile['projects'] as $project)
+                    <article class="project-card {{ !empty($project['featured']) ? 'project-card--featured' : '' }}">
+                        <div class="project-top">
+                            <span class="project-category">{{ $project['category'] }}</span>
+                            @if(!empty($project['featured']))
+                                <span class="project-featured-badge">Destacado</span>
+                            @endif
+                        </div>
 
+                        <h3 class="project-title">{{ $project['title'] }}</h3>
+
+                        <div class="project-details">
+                            <p><span class="project-label">Reto:</span> {{ $project['problem'] }}</p>
+                            <p><span class="project-label">Solución:</span> {{ $project['solution'] }}</p>
+                            <div class="project-impact">
+                                <strong>Impacto:</strong> {{ $project['impact'] }}
+                            </div>
+                        </div>
+
+                        <div class="project-footer">
+                            <div class="pill-list">
+                                @foreach($project['stack'] as $tech)
+                                    <span class="tech-pill">{{ $tech }}</span>
+                                @endforeach
+                            </div>
+
+                            <div class="project-links">
+                                @if(!empty($project['repo_url']))
+                                    <a href="{{ $project['repo_url'] }}" target="_blank" rel="noopener" class="project-link">
+                                        <i class="fa-brands fa-github"></i>
+                                        Código
+                                    </a>
+                                @endif
+                                @if(!empty($project['demo_url']))
+                                    <a href="{{ $project['demo_url'] }}" class="project-link">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                        Ver en vivo
+                                    </a>
+                                @endif
+                            </div>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
         </div>
+    </section>
 
-    </div>
-</footer>
-<!--FIN PIE DE PAGINA-->
-</body>
-</html>
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script>
-    $(document).ready(function() {
-        $('#myBtn').click(function() {
-            $('#more').toggle();
-            $(this).text(function(i, text) {
-                return text === 'Leer más' ? 'Leer menos' : 'Leer más';
-            });
-        });
-    });
-</script>
+    {{-- 4. EXPERIENCIA Y FORMACIÓN --}}
+    <section class="section" id="experiencia">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">03 / Trayectoria</span>
+                    <h2 class="section-title">Experiencia y formación</h2>
+                    <p class="section-desc">Resumen directo de roles, responsabilidades clave y actualización técnica continua.</p>
+                </div>
+            </div>
+
+            <div class="resume-grid">
+                <div>
+                    <h3 class="resume-col-title">
+                        <i class="fa-solid fa-briefcase"></i>
+                        Experiencia Profesional
+                    </h3>
+                    <div class="timeline">
+                        @foreach($profile['experience'] as $exp)
+                            <article class="timeline-item">
+                                <span class="timeline-period">{{ $exp['period'] }}</span>
+                                <h4 class="timeline-role">{{ $exp['role'] }}</h4>
+                                <p class="timeline-org">{{ $exp['company'] }}</p>
+                                <ul class="timeline-list">
+                                    @foreach($exp['achievements'] as $achievement)
+                                        <li>{{ $achievement }}</li>
+                                    @endforeach
+                                </ul>
+                            </article>
+                        @endforeach
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="resume-col-title">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        Formación y Especialización
+                    </h3>
+                    <div class="timeline">
+                        @foreach($profile['education'] as $edu)
+                            <article class="timeline-item">
+                                <span class="timeline-period">{{ $edu['period'] }}</span>
+                                <h4 class="timeline-role">{{ $edu['title'] }}</h4>
+                                <p class="timeline-org">{{ $edu['institution'] }}</p>
+                                <p class="timeline-text">{{ $edu['details'] }}</p>
+                            </article>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 5. ARTÍCULOS TÉCNICOS RECIENTES --}}
+    <section class="section section--alt" id="blog">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">04 / Blog Técnico</span>
+                    <h2 class="section-title">Artículos y notas de ingeniería</h2>
+                    <p class="section-desc">Publicaciones sobre backend, arquitectura, Docker, Linux e IoT donde documento decisiones reales de código.</p>
+                </div>
+                <a href="{{ route('blog.index') }}" class="btn btn-secondary btn-sm">
+                    Ver todos los artículos
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            @if(isset($categories) && $categories->count() > 0)
+                <div class="category-bar" aria-label="Categorías del blog">
+                    <a href="{{ route('blog.index') }}" class="category-chip is-active">Todas</a>
+                    @foreach($categories as $category)
+                        <a href="{{ route('category.show', $category) }}" class="category-chip">{{ $category->name }}</a>
+                    @endforeach
+                </div>
+            @endif
+
+            @if($posts->count() > 0)
+                <div class="posts-grid">
+                    @foreach($posts as $post)
+                        @include('partials.post-card', ['post' => $post])
+                    @endforeach
+                </div>
+            @else
+                <div class="empty-state">
+                    <p>Próximamente se publicarán nuevos artículos técnicos.</p>
+                </div>
+            @endif
+        </div>
+    </section>
+
+    {{-- 6. CONTACTO DIRECTO PARA RECLUTADORES --}}
+    <section class="section" id="contacto">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">05 / Contacto</span>
+                    <h2 class="section-title">¿Conversamos sobre una vacante o proyecto?</h2>
+                    <p class="section-desc">Puedes contactarme por tu canal preferido o enviar un mensaje directo que llega al instante a mi Telegram.</p>
+                </div>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-panel">
+                    <h3 style="margin-top: 0; font-size: 1.1rem;">Canales directos</h3>
+                    <p style="margin: 0; font-size: 0.9rem; color: var(--ink-muted);">
+                        Respuesta habitual en menos de 24 horas. Disponible para entrevistas técnicas en horario CST/UTC-6.
+                    </p>
+
+                    <div class="contact-channels">
+                        <div class="channel-row">
+                            <div class="channel-info">
+                                <span class="channel-icon"><i class="fa-regular fa-envelope"></i></span>
+                                <div>
+                                    <span class="channel-label">Correo electrónico</span>
+                                    <span class="channel-value">{{ $profile['links']['email'] }}</span>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-ghost btn-sm" data-copy="{{ $profile['links']['email'] }}">
+                                <span data-copy-label>Copiar</span>
+                            </button>
+                        </div>
+
+                        <div class="channel-row">
+                            <div class="channel-info">
+                                <span class="channel-icon"><i class="fa-brands fa-linkedin-in"></i></span>
+                                <div>
+                                    <span class="channel-label">LinkedIn</span>
+                                    <span class="channel-value">Perfil profesional y experiencia</span>
+                                </div>
+                            </div>
+                            <a href="{{ $profile['links']['linkedin'] }}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Abrir</a>
+                        </div>
+
+                        <div class="channel-row">
+                            <div class="channel-info">
+                                <span class="channel-icon"><i class="fa-brands fa-github"></i></span>
+                                <div>
+                                    <span class="channel-label">GitHub</span>
+                                    <span class="channel-value">Repositorios y código fuente</span>
+                                </div>
+                            </div>
+                            <a href="{{ $profile['links']['github'] }}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Abrir</a>
+                        </div>
+
+                        <div class="channel-row">
+                            <div class="channel-info">
+                                <span class="channel-icon"><i class="fa-solid fa-location-dot"></i></span>
+                                <div>
+                                    <span class="channel-label">Ubicación y modalidad</span>
+                                    <span class="channel-value">{{ $profile['location'] }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-panel">
+                    <h3 style="margin-top: 0; font-size: 1.1rem;">Mensaje rápido directo</h3>
+                    <p style="margin: 0 0 1.25rem; font-size: 0.9rem; color: var(--ink-muted);">
+                        Se envía de forma instantánea vía Telegram Bot API (protegido contra spam).
+                    </p>
+
+                    <form action="{{ route('contact.send') }}" method="POST">
+                        @csrf
+                        <div class="form-group">
+                            <label class="form-label" for="contact-name">Tu nombre o empresa</label>
+                            <input
+                                type="text"
+                                id="contact-name"
+                                name="name"
+                                class="form-control"
+                                value="{{ old('name') }}"
+                                placeholder="Ej. Carlos Méndez — Tech Recruiter"
+                                required
+                            >
+                            @error('name')
+                                <span class="form-error">{{ $message }}</span>
+                            @enderror
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="contact-whatsapp">Email, LinkedIn o WhatsApp para responderte</label>
+                            <input
+                                type="text"
+                                id="contact-whatsapp"
+                                name="whatsapp"
+                                class="form-control"
+                                value="{{ old('whatsapp') }}"
+                                placeholder="reclutador@empresa.com / linkedin.com/in/... / +52..."
+                                required
+                            >
+                            @error('whatsapp')
+                                <span class="form-error">{{ $message }}</span>
+                            @enderror
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="contact-message">Detalles de la oportunidad o proyecto</label>
+                            <textarea
+                                id="contact-message"
+                                name="message"
+                                class="form-control"
+                                placeholder="Rol, stack principal, modalidad o enlace a la vacante..."
+                                required
+                            >{{ old('message') }}</textarea>
+                            @error('message')
+                                <span class="form-error">{{ $message }}</span>
+                            @enderror
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fa-regular fa-paper-plane"></i>
+                            Enviar mensaje directo
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+@endsection

@@ -6,6 +6,7 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\View;
 use Illuminate\Pagination\Paginator;
 use App\Models\Category;
+use App\Support\PortfolioProfile;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -26,12 +27,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // View Composer para inyectar $categories en las vistas públicas sin consultas redundantes
-        View::composer(['layout', 'welcome', 'posts.*'], function ($view) {
+        // View Composer para inyectar $categories y $profile en las vistas públicas sin consultas redundantes
+        View::composer(['layout', 'portafolio', 'welcome', 'posts.*', 'partials.*'], function ($view) {
             $categories = cache()->remember('nav_categories', 3600, function () {
                 return Category::all();
             });
             $view->with('categories', $categories);
+            $view->with('profile', PortfolioProfile::data());
         });
     }
 }

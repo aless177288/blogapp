@@ -30,7 +30,7 @@ class ContactController extends Controller
 
         $message = "🌐 <b>Nuevo mensaje del Portafolio</b> 🌐\n\n"
                  . "👤 <b>De:</b> {$name}\n"
-                 . "📞 <b>WhatsApp / Teléfono:</b> {$whatsapp}\n"
+                 . "📬 <b>Contacto (Email / LinkedIn / WhatsApp):</b> {$whatsapp}\n"
                  . "💬 <b>Mensaje:</b>\n{$userMessage}";
 
         // 4. Enviar el mensaje a Telegram

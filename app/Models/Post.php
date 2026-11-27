@@ -69,4 +69,11 @@ class Post extends Model
             ->where('published_at', '<=', Carbon::now())
             ->latest('published_at');
     }
+
+    public function getReadingTimeAttribute(): int
+    {
+        $wordCount = str_word_count(strip_tags((string) $this->body));
+
+        return max(1, (int) ceil($wordCount / 200));
+    }
 }

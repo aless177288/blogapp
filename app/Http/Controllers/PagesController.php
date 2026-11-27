@@ -10,9 +10,10 @@ class PagesController extends Controller
     {
         $posts = Post::published()
             ->with(['category', 'tags', 'photos'])
-            ->paginate(6);
+            ->take(6)
+            ->get();
 
-        return view('welcome', compact('posts'));
+        return view('portafolio', compact('posts'));
     }
 
     public function portafolio()
@@ -23,5 +24,14 @@ class PagesController extends Controller
             ->get();
 
         return view('portafolio', compact('posts'));
+    }
+
+    public function blog()
+    {
+        $posts = Post::published()
+            ->with(['category', 'tags', 'photos'])
+            ->paginate(9);
+
+        return view('welcome', compact('posts'));
     }
 }
