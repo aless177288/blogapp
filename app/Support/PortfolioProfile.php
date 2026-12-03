@@ -84,6 +84,20 @@ class PortfolioProfile
             // Proyectos destacados en formato Case Study (Problema -> Solución -> Impacto)
             'projects' => [
                 [
+                    'category' => 'SaaS · Flutter · IA',
+                    'title' => 'Kortez — Gestión de barberías con WhatsApp e IA',
+                    'problem' => 'Organizar citas, atención, cobros y comisiones de distintas barberías, manteniendo separados sus datos.',
+                    'solution' => 'API con FastAPI y PostgreSQL, aplicación Flutter para Android y Web e integración con WhatsApp y OpenAI para recopilar solicitudes de reserva con confirmación humana.',
+                    'impact' => 'Demostración desplegada en DigitalOcean con HTTPS, administración de barberías y controles para pausar la IA.',
+                    'stack' => ['Flutter', 'FastAPI', 'PostgreSQL', 'OpenAI', 'WhatsApp Cloud API', 'Docker'],
+                    'repo_url' => null,
+                    'demo_url' => 'https://demo.estebanvalles.info',
+                    'download_url' => 'https://demo.estebanvalles.info/downloads/kortez-demo-0.1.0.apk',
+                    'download_version' => '0.1.0',
+                    'download_size' => '58.6 MB',
+                    'featured' => true,
+                ],
+                [
                     'category' => 'Full-Stack · DevOps',
                     'title' => 'Plataforma Blog & Portafolio Optimizada para VPS',
                     'problem' => 'Ejecutar una app Laravel completa con base de datos y panel admin en servidores económicos de 512 MB – 1 GB de RAM sin caídas por memoria.',

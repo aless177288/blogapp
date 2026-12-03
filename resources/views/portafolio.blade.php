@@ -167,7 +167,27 @@
                                         Ver en vivo
                                     </a>
                                 @endif
+                                @if(!empty($project['download_url']))
+                                    <a href="{{ $project['download_url'] }}" class="project-link">
+                                        <i class="fa-brands fa-android" aria-hidden="true"></i>
+                                        Descargar APK Android
+                                    </a>
+                                @endif
                             </div>
+                            @if(!empty($project['download_url']))
+                                <div class="project-download-info">
+                                    <p>Kortez Demo · versión {{ $project['download_version'] }} · {{ $project['download_size'] }}. Requiere una cuenta habilitada; puedes <a href="#contacto">solicitar acceso</a>.</p>
+                                    <details>
+                                        <summary>Cómo instalar en Android</summary>
+                                        <ol>
+                                            <li>Descarga el APK desde tu teléfono Android y abre el archivo.</li>
+                                            <li>Si Android lo solicita, permite instalar desde ese navegador y confirma la instalación.</li>
+                                            <li>Abre Kortez Demo e inicia sesión con tu cuenta habilitada.</li>
+                                        </ol>
+                                        <p>La descarga se distribuye fuera de Google Play. Después de instalar, puedes desactivar el permiso de instalación del navegador. La versión Web también está disponible.</p>
+                                    </details>
+                                </div>
+                            @endif
                         </div>
                     </article>
                 @endforeach
