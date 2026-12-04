@@ -23,9 +23,9 @@ class PortfolioProfile
 
             // Enlaces clave para reclutadores (reemplaza por tus URLs reales)
             'links' => [
-                'email' => 'contacto@estebanvalles.info',
+                'email' => 'esteban.valles780@gmail.com',
                 'github' => 'https://github.com/aless177288',
-                'linkedin' => 'https://www.linkedin.com/in/estebanvalles',
+                'linkedin' => 'https://www.linkedin.com/in/esteban-a-valles/',
                 'twitter' => 'https://twitter.com/aless177288',
                 'cv_url' => '#contacto', // Cambia a '/cv/Esteban-Valles-CV.pdf' cuando subas tu PDF a public/cv/
                 'cv_label' => 'Solicitar / Ver CV',

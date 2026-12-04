@@ -47,7 +47,7 @@ El proyecto cuenta con un entorno Docker listo para producción o desarrollo loc
 
 ### 1. Clonar el repositorio
 ```bash
-git clone https://github.com/tu-usuario/blogapp.git
+git clone https://github.com/aless177288/blogapp.git
 cd blogapp
 ```
 
