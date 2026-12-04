@@ -162,9 +162,16 @@
                                     </a>
                                 @endif
                                 @if(!empty($project['demo_url']))
-                                    <a href="{{ $project['demo_url'] }}" class="project-link">
-                                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                        Ver en vivo
+                                    @php
+                                        $isExternalDemo = \Illuminate\Support\Str::startsWith($project['demo_url'], ['http://', 'https://']);
+                                    @endphp
+                                    <a
+                                        href="{{ $project['demo_url'] }}"
+                                        @if($isExternalDemo) target="_blank" rel="noopener" @endif
+                                        class="project-link"
+                                    >
+                                        <i class="fa-solid {{ $isExternalDemo ? 'fa-arrow-up-right-from-square' : 'fa-book-open' }}"></i>
+                                        {{ $project['demo_label'] ?? 'Ver en vivo' }}
                                     </a>
                                 @endif
                             </div>

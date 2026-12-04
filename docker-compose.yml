@@ -19,6 +19,7 @@ services:
       - ./resources:/var/www/html/resources:ro
       - ./routes:/var/www/html/routes:ro
       - ./app:/var/www/html/app:ro
+      - ./database:/var/www/html/database:ro
       - ./storage/app/public:/var/www/html/storage/app/public
     networks:
       - blog_network
