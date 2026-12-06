@@ -23,6 +23,7 @@ use App\Http\Controllers\Auth\ResetPasswordController;
 // Public Frontend Routes
 Route::get('/', [PagesController::class, 'home'])->name('home');
 Route::get('portafolio', [PagesController::class, 'portafolio'])->name('portafolio');
+Route::view('kortez/privacidad', 'kortez.privacidad')->name('kortez.privacy');
 Route::get('blog', [PagesController::class, 'blog'])->name('blog.index');
 Route::get('blog/{post}', [PostsController::class, 'show'])->name('posts.show');
 Route::get('category/{category}', [PostsController::class, 'category'])->name('category.show');

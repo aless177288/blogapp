@@ -177,6 +177,7 @@
                             @if(!empty($project['download_url']))
                                 <div class="project-download-info">
                                     <p>Kortez Demo · versión {{ $project['download_version'] }} · {{ $project['download_size'] }}. Requiere una cuenta habilitada; puedes <a href="#contacto">solicitar acceso</a>.</p>
+                                    <p><a href="{{ route('kortez.privacy') }}">Política de privacidad de Kortez</a></p>
                                     <details>
                                         <summary>Cómo instalar en Android</summary>
                                         <ol>
