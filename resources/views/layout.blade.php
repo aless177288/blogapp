@@ -105,6 +105,7 @@
                     <li><a href="{{ route('home') }}#proyectos">Proyectos</a></li>
                     <li><a href="{{ route('home') }}#experiencia">Experiencia</a></li>
                     <li><a href="{{ route('blog.index') }}">Blog Técnico</a></li>
+                    <li><a href="{{ route('kortez.privacy') }}">Privacidad de Kortez</a></li>
                     <li><a href="{{ $profile['links']['github'] }}" target="_blank" rel="noopener">GitHub</a></li>
                     <li><a href="{{ $profile['links']['linkedin'] }}" target="_blank" rel="noopener">LinkedIn</a></li>
                 </ul>
