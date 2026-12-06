@@ -174,7 +174,37 @@
                                         {{ $project['demo_label'] ?? 'Ver en vivo' }}
                                     </a>
                                 @endif
+                                @if(!empty($project['app_url']))
+                                    <a href="{{ $project['app_url'] }}" target="_blank" rel="noopener" class="project-link">
+                                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                        Abrir Kortez Web
+                                    </a>
+                                @endif
+                                @if(!empty($project['download_url']))
+                                    <a href="{{ $project['download_url'] }}" class="btn btn-primary btn-sm">
+                                        <i class="fa-brands fa-android" aria-hidden="true"></i>
+                                        Descargar APK Android
+                                    </a>
+                                @endif
                             </div>
+                            @if(!empty($project['download_url']))
+                                <div>
+                                    <p>Kortez Demo · versión {{ $project['download_version'] }} · {{ $project['download_size'] }}.
+                                        Requiere una cuenta habilitada; <a href="#contacto">solicita acceso</a>.</p>
+                                    <details>
+                                        <summary>Cómo instalar o actualizar en Android</summary>
+                                        <ol>
+                                            <li>Descarga el APK desde tu teléfono y abre el archivo descargado.</li>
+                                            <li>Si Android lo solicita, autoriza la instalación desde tu navegador.</li>
+                                            <li>Elige Instalar o Actualizar. No necesitas desinstalar la versión anterior.</li>
+                                            <li>Abre Kortez Demo e inicia sesión con tu cuenta.</li>
+                                        </ol>
+                                        <p>Se distribuye fuera de Google Play. Después de instalar puedes desactivar el permiso de instalación del navegador.
+                                            Si Android muestra un conflicto de firma, solicita soporte antes de desinstalar.</p>
+                                    </details>
+                                    <p><a href="{{ route('kortez.privacy') }}">Política de privacidad de Kortez</a></p>
+                                </div>
+                            @endif
                         </div>
                     </article>
                 @endforeach
